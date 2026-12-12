@@ -47,7 +47,12 @@ app.use('/api', browserSession.middleware);
 app.get('/api/session', browserSession.sessionHandler);
 
 app.get('/api/health', (req, res) => res.json({
-    status: 'ok', release: process.env.RELEASE_VERSION || 'development'
+    status: 'ok',
+    release: process.env.RELEASE_VERSION || 'development',
+    repositories: {
+        backend: 'https://github.com/Ak4ai/sigaa-api-backend',
+        frontend: 'https://github.com/Ak4ai/Sigaa-API-webapp'
+    }
 }));
 
 // ── Sistema de fila para scraping ────────────────────────────────────────
